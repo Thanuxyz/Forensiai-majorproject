@@ -19,7 +19,11 @@
     "recharts": "^2.12.7"
   },
   "devDependencies": {
+<<<<<<< HEAD
     "@vitejs/plugin-react": "^6.1.1",
+=======
+    "@vitejs/plugin-react": "^4.3.4",
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.15",

@@ -44,6 +44,7 @@ db.serialize(() => {
       timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `);
+<<<<<<< HEAD
 
   // Datasets table for Module 1 (Dataset Ingestion and Validation) & Module 2 (Dataset Profiling)
   db.run(`
@@ -66,6 +67,8 @@ db.serialize(() => {
   db.run(`CREATE INDEX IF NOT EXISTS idx_dataset_created ON datasets(created_at)`);
   db.run(`ALTER TABLE datasets ADD COLUMN target_column TEXT`, () => {});
   db.run(`ALTER TABLE datasets ADD COLUMN profile_data TEXT`, () => {});
+=======
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
 });
 
 export const query = (sql, params = []) => {

@@ -38,6 +38,7 @@ export const uploadFile = (formData, onProgress) => api.post("/upload", formData
 export const getLocalArchive = () => api.get("/archive").then(r => r.data);
 export const ingestFromArchive = (filename) => api.post("/archive/ingest", { filename }).then(r => r.data);
 
+<<<<<<< HEAD
 // Module 1: Dataset Validation & Ingestion Services
 export const uploadDataset = (formData, onProgress) => api.post("/datasets/upload", formData, {
   timeout: 0,
@@ -74,4 +75,6 @@ export const getPreprocessingPipeline = (datasetId) =>
 export const transformInferenceData = (datasetId, payload) => 
   api.post(`/datasets/${datasetId}/pipeline/transform`, payload).then(r => r.data);
 
+=======
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
 export default api;

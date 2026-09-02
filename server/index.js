@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import sqlite3 from "sqlite3";
 import fs from "fs";
 import path from "path";
+<<<<<<< HEAD
 import { fileURLToPath } from "url";
 import csv from "csv-parser";
 import multer from "multer";
@@ -12,11 +13,17 @@ import { analyzePacket } from "./ml.js";
 import { validateDataset, sanitizeFilename, generateDatasetId } from "./validator.js";
 import { profileDataset } from "./profiler.js";
 import { MLPreprocessingPipeline, trainTestSplit } from "./preprocessing.js";
+=======
+import csv from "csv-parser";
+import multer from "multer";
+import { analyzePacket } from "./ml.js";
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
 
 const app = express();
 const PORT = 8080;
 const SECRET_KEY = "cyber_stealth_secret_2024";
 
+<<<<<<< HEAD
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -31,13 +38,20 @@ if (!fs.existsSync(archiveDir)) {
 }
 
 // Configure Multer for secure uploads with sanitized filenames
+=======
+// Configure Multer for large uploads
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, archiveDir);
   },
   filename: (req, file, cb) => {
+<<<<<<< HEAD
     const safeName = sanitizeFilename(file.originalname);
     cb(null, `upload_${Date.now()}_${safeName}`);
+=======
+    cb(null, `upload_${Date.now()}_${file.originalname}`);
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
   }
 });
 const upload = multer({
@@ -53,6 +67,24 @@ app.use(cors({
 app.use(express.json({ limit: '100mb' }));
 app.use(express.urlencoded({ extended: true, limit: '100mb' }));
 
+<<<<<<< HEAD
+=======
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// --- DATABASE INITIALIZATION (Render-Ready) ---
+const PERSISTENT_PATH = process.env.RENDER_DISK_PATH || __dirname;
+const dbPath = path.join(PERSISTENT_PATH, "forensiai.db");
+const archiveDir = path.join(PERSISTENT_PATH, "archive");
+
+if (!fs.existsSync(archiveDir)) {
+  fs.mkdirSync(archiveDir, { recursive: true });
+  console.log(`📁 Archive Directory Created: ${archiveDir}`);
+}
+
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
 const db = new sqlite3.Database(dbPath);
 
 // Enable high-concurrency WAL mode and set a busy timeout
@@ -81,6 +113,7 @@ db.serialize(() => {
     raw_data TEXT
   )`);
 
+<<<<<<< HEAD
   // Datasets Table for Module 1 (Dataset Ingestion & Validation) & Module 2 (Dataset Profiling)
   db.run(`CREATE TABLE IF NOT EXISTS datasets (
     dataset_id TEXT PRIMARY KEY,
@@ -112,14 +145,19 @@ db.serialize(() => {
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )`);
 
+=======
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
   // Optimized Indexes for High-Performance Queries
   db.run(`CREATE INDEX IF NOT EXISTS idx_timestamp ON incidents(timestamp)`);
   db.run(`CREATE INDEX IF NOT EXISTS idx_risk ON incidents(riskLevel)`);
   db.run(`CREATE INDEX IF NOT EXISTS idx_category ON incidents(category)`);
+<<<<<<< HEAD
   db.run(`CREATE INDEX IF NOT EXISTS idx_dataset_created ON datasets(created_at)`);
   db.run(`CREATE INDEX IF NOT EXISTS idx_pipeline_dataset ON preprocessing_pipelines(dataset_id)`);
   db.run(`ALTER TABLE datasets ADD COLUMN target_column TEXT`, () => {});
   db.run(`ALTER TABLE datasets ADD COLUMN profile_data TEXT`, () => {});
+=======
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
 });
 
 // Set longer busy timeout to handle background ingestion locks more gracefully
@@ -141,6 +179,7 @@ const authenticateToken = (req, res, next) => {
   });
 };
 
+<<<<<<< HEAD
 const optionalAuth = (req, res, next) => {
   const authHeader = req.headers["authorization"];
   const token = authHeader && authHeader.split(" ")[1];
@@ -158,6 +197,8 @@ const optionalAuth = (req, res, next) => {
   });
 };
 
+=======
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
 // --- AUTH ENDPOINTS ---
 app.post("/api/register", async (req, res) => {
   const { username, password } = req.body;
@@ -185,6 +226,7 @@ app.post("/api/login", (req, res) => {
   });
 });
 
+<<<<<<< HEAD
 // --- MODULE 1: DATASET INGESTION & VALIDATION ENDPOINTS ---
 
 app.post("/api/datasets/upload", optionalAuth, (req, res) => {
@@ -772,6 +814,8 @@ app.post("/api/datasets/:id/pipeline/transform", (req, res) => {
   });
 });
 
+=======
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
 // --- CORE SOC ENDPOINTS ---
 
 app.post("/api/ingest",(req, res) => {

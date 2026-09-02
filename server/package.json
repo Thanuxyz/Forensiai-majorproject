@@ -5,15 +5,23 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
+<<<<<<< HEAD
     "dev": "node --watch index.js",
     "test": "node test_validator.js && node test_profiler.js && node test_preprocessing.js && node test_e2e_dataset.js"
+=======
+    "dev": "node --watch index.js"
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "csv-parser": "^3.0.0",
     "dotenv": "^16.4.5",
+<<<<<<< HEAD
     "express": "^4.22.2",
+=======
+    "express": "^4.21.1",
+>>>>>>> ebb383d2be603964ec4273a9a7e567d9acbc3d8b
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.1.1",
     "sqlite3": "^6.0.1"
