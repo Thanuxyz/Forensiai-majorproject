@@ -1,0 +1,3 @@
+timestamp,sourceIp,destinationIp,userId,action,category
+2026-09-02T10:00:00Z,192.168.1.50,10.0.0.1,admin,AuthSuccess,Authentication
+2026-09-02T10:05:00Z,192.168.1.51,10.0.0.2,analyst,PortProbe,Reconnaissance
